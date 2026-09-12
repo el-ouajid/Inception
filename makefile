@@ -1,17 +1,20 @@
 NAME = inception
 COMPOSE = docker compose -f srcs/docker-compose.yml
+DATA_PATH = /home/mel-ouaj/data
 
-all :
+all : setup
 	$(COMPOSE) up -d --build
+
+setup:
+	mkdir -p $(DATA_PATH)/db
+	mkdir -p $(DATA_PATH)/wordpress
 
 down :
 	$(COMPOSE) down
 
-clean :
-	$(COMPOSE) down -v
+clean : down
+	sudo rm -rf $(DATA_PATH)
 
-re :
-	$(COMPOSE) down -v
-	$(COMPOSE) up -d --build
+re : down all
 
-.PHONY : all down clean re
+.PHONY : all setup down clean re

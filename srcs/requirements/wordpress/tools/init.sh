@@ -57,11 +57,15 @@ if [ ! -f wp-config.php ]; then
         --role=author \
         --allow-root
 
+    chown -R www-data:www-data /var/www/html
+    
     echo "WordPress installation complete."
-
+    
 else
 
     echo "WordPress already installed. Skipping installation."
+
+    chown -R www-data:www-data /var/www/html
 
 fi
 
